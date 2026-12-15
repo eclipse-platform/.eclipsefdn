@@ -550,6 +550,18 @@ orgs.newOrg('eclipse.platform', 'eclipse-platform') {
           deployment_branch_policy: "selected",
         },
       ],
+      branch_protection_rules: [
+        orgs.newBranchProtectionRule('main') {
+          required_approving_review_count: 0,
+          requires_status_checks: false,
+          requires_strict_status_checks: true,
+        },
+        orgs.newBranchProtectionRule('R*maintenance') {
+          required_approving_review_count: 0,
+          requires_status_checks: false,
+          requires_strict_status_checks: true,
+        },
+      ],
     },
     orgs.newRepo('www.eclipse.org-eclipse') {
       default_branch: "master",
